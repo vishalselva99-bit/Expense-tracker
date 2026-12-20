@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --ink: #202b27;
+  --muted: #8a9690;
+  --line: #edf0ed;
+  --green: #35866b;
+  --green-dark: #287357;
+  --mint: #eaf5ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f8f6;
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #cce8d9;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.transaction-row:hover .delete-transaction {
+  opacity: 1;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e5eee8;
+  --muted: #a5b2a9;
+  --line: #2e3b33;
+  --surface: #1b261f;
+  --surface-muted: #222f27;
+  --surface-green: #25382d;
+}
+
+html[data-theme="dark"] body {
+  background: #121a15;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .bg-white {
+  background-color: var(--surface);
+}
+
+html[data-theme="dark"] [class*="bg-[#f"] {
+  background-color: var(--surface-muted);
+}
+
+html[data-theme="dark"] [class*="bg-[#eaf4ed]"],
+html[data-theme="dark"] [class*="bg-[#e8f4ec]"] {
+  background-color: var(--surface-green);
+}
+
+html[data-theme="dark"] [class*="bg-[#f7f8f6]"] {
+  background-color: rgb(18 26 21 / 95%);
+}
+
+html[data-theme="dark"] [class*="bg-[#f2e7dc]"] {
+  background-color: #3a3028;
+}
+
+html[data-theme="dark"] [class*="border-[#"] {
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] [class~="text-[#202b27]"],
+html[data-theme="dark"] [class~="text-[#25312b]"],
+html[data-theme="dark"] [class~="text-[#29352f]"],
+html[data-theme="dark"] [class~="text-[#344139]"],
+html[data-theme="dark"] [class~="text-[#39443e]"],
+html[data-theme="dark"] [class~="text-[#39463f]"] {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] [class~="text-[#4f6257]"],
+html[data-theme="dark"] [class~="text-[#56625b]"],
+html[data-theme="dark"] [class~="text-[#56635b]"],
+html[data-theme="dark"] [class~="text-[#59655e]"],
+html[data-theme="dark"] [class~="text-[#59655f]"],
+html[data-theme="dark"] [class~="text-[#65716a]"],
+html[data-theme="dark"] [class~="text-[#66726b]"],
+html[data-theme="dark"] [class~="text-[#68746d]"],
+html[data-theme="dark"] [class~="text-[#718078]"],
+html[data-theme="dark"] [class~="text-[#75817a]"],
+html[data-theme="dark"] [class~="text-[#76817b]"],
+html[data-theme="dark"] [class~="text-[#77827c]"],
+html[data-theme="dark"] [class~="text-[#7d8983]"] {
+  color: #b6c3ba;
+}
+
+html[data-theme="dark"] [class~="text-[#87928b]"],
+html[data-theme="dark"] [class~="text-[#89948e]"],
+html[data-theme="dark"] [class~="text-[#8a9690]"],
+html[data-theme="dark"] [class~="text-[#8b9690]"],
+html[data-theme="dark"] [class~="text-[#8d9992]"],
+html[data-theme="dark"] [class~="text-[#929c96]"],
+html[data-theme="dark"] [class~="text-[#99a29d]"],
+html[data-theme="dark"] [class~="text-[#99a39d]"],
+html[data-theme="dark"] [class~="text-[#9aa39e]"],
+html[data-theme="dark"] [class~="text-[#a0a9a4]"],
+html[data-theme="dark"] [class~="text-[#a0aaa4]"],
+html[data-theme="dark"] [class~="text-[#a1aaa5]"],
+html[data-theme="dark"] [class~="text-[#a2aaa5]"],
+html[data-theme="dark"] [class~="text-[#a3aca6]"],
+html[data-theme="dark"] [class~="text-[#aab2ad]"],
+html[data-theme="dark"] [class~="text-[#b2bbb5]"],
+html[data-theme="dark"] [class~="text-[#c0c7c2]"] {
+  color: #93a398;
+}
+
+html[data-theme="dark"] [class~="text-[#35866b]"],
+html[data-theme="dark"] [class~="text-[#36795f]"],
+html[data-theme="dark"] [class~="text-[#397d5e]"],
+html[data-theme="dark"] [class~="text-[#408467]"],
+html[data-theme="dark"] [class~="text-[#418568]"],
+html[data-theme="dark"] [class~="text-[#47836a]"],
+html[data-theme="dark"] [class~="text-[#4c9270]"],
+html[data-theme="dark"] [class~="text-[#5b9976]"] {
+  color: #91cba8;
+}
+
+html[data-theme="dark"] [class~="text-[#27694f]"] {
+  color: #9bd5b2;
+}
+
+html[data-theme="dark"] [class~="text-[#86684e]"] {
+  color: #d3b99e;
+}
+
+html[data-theme="dark"] [class~="text-[#8177ae]"] {
+  color: #b3a9e3;
+}
+
+html[data-theme="dark"] [class*="placeholder:text-[#"]::placeholder {
+  color: #8e9c92;
+}
