@@ -51,16 +51,16 @@ button {
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #e5eee8;
-  --muted: #a5b2a9;
-  --line: #2e3b33;
-  --surface: #1b261f;
-  --surface-muted: #222f27;
-  --surface-green: #25382d;
+  --ink: #f2f2f2;
+  --muted: #a4a4a4;
+  --line: #2a2a2a;
+  --surface: #111111;
+  --surface-muted: #191919;
+  --surface-green: #242424;
 }
 
 html[data-theme="dark"] body {
-  background: #121a15;
+  background: #080808;
   color: var(--ink);
 }
 
@@ -78,11 +78,49 @@ html[data-theme="dark"] [class*="bg-[#e8f4ec]"] {
 }
 
 html[data-theme="dark"] [class*="bg-[#f7f8f6]"] {
-  background-color: rgb(18 26 21 / 95%);
+  background-color: rgb(8 8 8 / 95%);
 }
 
 html[data-theme="dark"] [class*="bg-[#f2e7dc]"] {
-  background-color: #3a3028;
+  background-color: #292929;
+}
+
+html[data-theme="dark"] .finance-tool-page [class~="bg-white/70"] {
+  background-color: rgb(17 17 17 / 70%);
+}
+
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#202b27]"] {
+  background-color: #111111;
+}
+
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#eaf5ef]"],
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#eaf4ed]"],
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#e8f4ec]"],
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#f0eef9]"],
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#fbf0e8]"] {
+  background-color: #242424;
+}
+
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#fff8e8]"] {
+  background-color: #292619;
+}
+
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#cce8d9]"],
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#b8d8c3]"],
+html[data-theme="dark"] .finance-tool-page [class*="bg-[#35866b]"] {
+  background-color: #d8d8d8;
+}
+
+html[data-theme="dark"] [class*="bg-[#378466]"],
+html[data-theme="dark"] [class*="bg-[#397d5e]"],
+html[data-theme="dark"] [class*="bg-[#2c7256]"],
+html[data-theme="dark"] [class*="bg-[#2d7257]"] {
+  background-color: #f2f2f2;
+  color: #111111;
+}
+
+html[data-theme="dark"] [class*="bg-[#1f2c25]"] {
+  background-color: rgb(0 0 0 / 70%);
 }
 
 html[data-theme="dark"] [class*="border-[#"] {
@@ -142,11 +180,11 @@ html[data-theme="dark"] [class~="text-[#418568]"],
 html[data-theme="dark"] [class~="text-[#47836a]"],
 html[data-theme="dark"] [class~="text-[#4c9270]"],
 html[data-theme="dark"] [class~="text-[#5b9976]"] {
-  color: #91cba8;
+  color: #d8d8d8;
 }
 
 html[data-theme="dark"] [class~="text-[#27694f]"] {
-  color: #9bd5b2;
+  color: #ffffff;
 }
 
 html[data-theme="dark"] [class~="text-[#86684e]"] {
@@ -157,6 +195,35 @@ html[data-theme="dark"] [class~="text-[#8177ae]"] {
   color: #b3a9e3;
 }
 
+html[data-theme="dark"] .finance-tool-page [class~="text-[#bf8154]"] {
+  color: #d3b99e;
+}
+
+html[data-theme="dark"] .finance-tool-page [class~="text-[#b85e54]"] {
+  color: #f0a29b;
+}
+
+html[data-theme="dark"] .finance-tool-page [class~="text-[#8b6b32]"] {
+  color: #ddc78b;
+}
+
 html[data-theme="dark"] [class*="placeholder:text-[#"]::placeholder {
-  color: #8e9c92;
+  color: #858585;
+}
+
+html[data-theme="dark"] [class*="bg-[#75b392]"],
+html[data-theme="dark"] [class*="bg-[#71b18f]"],
+html[data-theme="dark"] [class*="bg-[#5d9f7c]"] {
+  background-color: #d8d8d8;
+}
+
+html[data-theme="dark"] [class*="bg-[#edc8af]"],
+html[data-theme="dark"] [class*="bg-[#eac4a9]"],
+html[data-theme="dark"] [class*="bg-[#dfa985]"] {
+  background-color: #777777;
+}
+
+html[data-theme="dark"] ::selection {
+  background: #4a4a4a;
+  color: #ffffff;
 }

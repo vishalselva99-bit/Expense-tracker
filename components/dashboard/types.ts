@@ -52,6 +52,7 @@ export function isCurrencyCode(value: string | null): value is CurrencyCode {
 export const currencyStorageKey = "pennywise.currency.v1";
 export const userNameStorageKey = "pennywise.user-name.v1";
 export const themeStorageKey = "pennywise.theme.v1";
+export const themePreferenceChangedEventName = "pennywise-theme-preference-changed";
 export const defaultUserName = "username";
 
 export type ThemePreference = "light" | "dark";

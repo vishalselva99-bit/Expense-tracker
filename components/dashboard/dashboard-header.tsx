@@ -1,6 +1,15 @@
 "use client";
 
-import { CalendarDays, ChevronDown, Menu, Plus, Settings } from "lucide-react";
+import Link from "next/link";
+import {
+  CalendarDays,
+  ChevronDown,
+  ChevronRight,
+  House,
+  Menu,
+  Plus,
+  Settings,
+} from "lucide-react";
 import type { DashboardPage } from "./types";
 
 export function DashboardHeader({
@@ -28,9 +37,25 @@ export function DashboardHeader({
         <button aria-label="Open navigation" onClick={onOpenNavigation} className="rounded-lg p-2 text-[#66726b] hover:bg-white lg:hidden">
           <Menu size={19} />
         </button>
-        <div className="hidden items-center gap-2 text-[11px] text-[#9aa39e] sm:flex">
-          <span>Workspace</span><span className="text-[#c0c7c2]">/</span><span className="font-medium text-[#59655e]">{activePage}</span>
-        </div>
+        <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-[11px]">
+          <Link
+            href="/"
+            aria-label="Home"
+            title="Home"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg py-2 font-medium text-[#76817b] transition hover:text-[#35866b]"
+          >
+            <House size={15} />
+            <span className="hidden sm:inline">Home</span>
+          </Link>
+          <ChevronRight size={12} aria-hidden="true" className="shrink-0 text-[#c0c7c2]" />
+          <span className="hidden items-center gap-2 text-[#9aa39e] sm:inline-flex">
+            <span>Expense tracker</span>
+            <ChevronRight size={12} aria-hidden="true" className="shrink-0 text-[#c0c7c2]" />
+          </span>
+          <span aria-current="page" className="truncate font-medium text-[#59655e]">
+            {activePage}
+          </span>
+        </nav>
       </div>
       <div className="flex items-center gap-2 sm:gap-3">
         <button

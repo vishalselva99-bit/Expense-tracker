@@ -16,7 +16,57 @@ type Transaction = {
 type TransactionInput = Omit<Transaction, "id" | "createdAt">;
 type StoredTransaction = Omit<Transaction, "createdAt"> & { createdAt?: string };
 
-const STORAGE_KEY = "pennywise.transactions.v1";
+const LEGACY_STORAGE_KEY = "pennywise.transactions.v1";
+const MONTHLY_STORAGE_PREFIX = "pennywise.transactions.v1.";
+
+function monthKey(dateValue: string): string {
+  const date = new Date(dateValue);
+  if (Number.isNaN(date.getTime())) throw new Error("Please provide a valid date.");
+  return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+function storageKeyForMonth(month: string): string {
+  return `${MONTHLY_STORAGE_PREFIX}${month}`;
+}
+
+function parseTransactions(saved: string): StoredTransaction[] {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(saved);
+  } catch {
+    throw new Error("Saved transactions are invalid. Clear this app's browser storage to continue.");
+  }
+
+  if (!Array.isArray(parsed) || !parsed.every(isTransaction)) {
+    throw new Error("Saved transactions are invalid. Clear this app's browser storage to continue.");
+  }
+
+  return parsed;
+}
+
+function migrateLegacyTransactions(): void {
+  const saved = localStorage.getItem(LEGACY_STORAGE_KEY);
+  if (saved === null) return;
+
+  const transactions = parseTransactions(saved);
+  const grouped = new Map<string, StoredTransaction[]>();
+
+  for (const transaction of transactions) {
+    const month = monthKey(transaction.date);
+    const monthTransactions = grouped.get(month) ?? [];
+    monthTransactions.push(transaction);
+    grouped.set(month, monthTransactions);
+  }
+
+  for (const [month, monthTransactions] of grouped) {
+    localStorage.setItem(
+      storageKeyForMonth(month),
+      JSON.stringify(monthTransactions),
+    );
+  }
+
+  localStorage.removeItem(LEGACY_STORAGE_KEY);
+}
 
 function isTransaction(value: unknown): value is StoredTransaction {
   if (typeof value !== "object" || value === null) return false;
@@ -40,28 +90,45 @@ function isTransaction(value: unknown): value is StoredTransaction {
 }
 
 function readTransactions(): Transaction[] {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved === null) return [];
+  migrateLegacyTransactions();
 
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(saved);
-  } catch {
-    throw new Error("Saved transactions are invalid. Clear this app's browser storage to continue.");
+  const transactions: StoredTransaction[] = [];
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+    if (!key?.startsWith(MONTHLY_STORAGE_PREFIX)) continue;
+
+    const saved = localStorage.getItem(key);
+    if (saved !== null) transactions.push(...parseTransactions(saved));
   }
 
-  if (!Array.isArray(parsed) || !parsed.every(isTransaction)) {
-    throw new Error("Saved transactions are invalid. Clear this app's browser storage to continue.");
-  }
-
-  return parsed.map((transaction) => ({
+  return transactions.map((transaction) => ({
     ...transaction,
     createdAt: transaction.createdAt ?? transaction.date,
   }));
 }
 
 function writeTransactions(transactions: Transaction[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+  for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+    const key = localStorage.key(index);
+    if (key?.startsWith(MONTHLY_STORAGE_PREFIX)) {
+      localStorage.removeItem(key);
+    }
+  }
+
+  const grouped = new Map<string, Transaction[]>();
+  for (const transaction of transactions) {
+    const month = monthKey(transaction.date);
+    const monthTransactions = grouped.get(month) ?? [];
+    monthTransactions.push(transaction);
+    grouped.set(month, monthTransactions);
+  }
+
+  for (const [month, monthTransactions] of grouped) {
+    localStorage.setItem(
+      storageKeyForMonth(month),
+      JSON.stringify(monthTransactions),
+    );
+  }
 }
 
 function normalizeInput(input: TransactionInput): TransactionInput {

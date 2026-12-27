@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { ThemeSynchronizer } from "@/components/theme-synchronizer";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Pennywise — Expense tracker",
-  description: "A calmer way to keep track of your money.",
+  title: "Pennywise — Personal finance tools",
+  description: "Simple tools to track spending, plan loan payments, and convert currencies.",
 };
 
 export default function RootLayout({
@@ -19,7 +20,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.variable}>{children}</body>
+      <body className={inter.variable}>
+        <ThemeSynchronizer />
+        {children}
+      </body>
     </html>
   );
 }
