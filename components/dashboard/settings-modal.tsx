@@ -7,25 +7,20 @@ import {
   defaultUserName,
   isCurrencyCode,
   type CurrencyCode,
-  type ThemePreference,
 } from "./types";
 
 export function SettingsModal({
   currencyCode,
-  theme,
   userName,
   error,
   onCurrencyChange,
-  onThemeChange,
   onSaveUserName,
   onClose,
 }: {
   currencyCode: CurrencyCode;
-  theme: ThemePreference;
   userName: string;
   error: string;
   onCurrencyChange: (currencyCode: CurrencyCode) => void;
-  onThemeChange: (theme: ThemePreference) => void;
   onSaveUserName: (userName: string) => void;
   onClose: () => void;
 }) {
@@ -83,21 +78,6 @@ export function SettingsModal({
                 {option.name} ({option.code})
               </option>
             ))}
-          </select>
-        </label>
-        <label className="mt-4 block">
-          <span className="mb-1.5 block text-[11px] font-medium text-[#65716a]">Theme</span>
-          <select
-            value={theme}
-            onChange={(event) => {
-              if (event.target.value === "light" || event.target.value === "dark") {
-                onThemeChange(event.target.value);
-              }
-            }}
-            className="h-10 w-full rounded-lg border border-[#e7ebe7] bg-white px-3 text-[12px] text-[#56625b] outline-none focus:border-[#83b69a]"
-          >
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
           </select>
         </label>
         <p className="mt-3 text-[11px] leading-relaxed text-[#929c96]">
